@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Tennis Reaction Game</title>
+
+<style>
+body {
+    font-family: Arial, sans-serif;
+    text-align: center;
+    background-color: #e8f4f8;
+}
+
+.game-area {
+    width: 400px;
+    height: 300px;
+    margin: 40px auto;
+    background: white;
+    position: relative;
+    border-radius: 8px;
+}
+
+.ball {
+    width: 50px;
+    height: 50px;
+    background-color: #f4a261;
+    border-radius: 50%;
+    position: absolute;
+    display: none;
+    cursor: pointer;
+}
+
+button {
+    padding: 10px 20px;
+    margin-top: 20px;
+}
+</style>
+</head>
+
+<body>
+
+<h1>Tennis Reaction Game 🎾</h1>
+<p>Click the tennis ball as fast as you can!</p>
+
+<div class="game-area">
+    <div class="ball" id="ball"></div>
+</div>
+
+<button onclick="startGame()">Start Game</button>
+
+<p id="time"></p>
+
+<a href="scratch.html">Back to Tennis Page</a>
+
+<script>
+let startTime;
+
+function startGame() {
+    document.getElementById("time").textContent = "";
+    let delay = Math.random() * 2000 + 1000;
+
+    setTimeout(showBall, delay);
+}
+
+function showBall() {
+    let ball = document.getElementById("ball");
+    let gameArea = document.querySelector(".game-area");
+
+    let x = Math.random() * (gameArea.clientWidth - 50);
+    let y = Math.random() * (gameArea.clientHeight - 50);
+
+    ball.style.left = x + "px";
+    ball.style.top = y + "px";
+    ball.style.display = "block";
+
+    startTime = new Date().getTime();
+}
+
+document.getElementById("ball").onclick = function() {
+    let endTime = new Date().getTime();
+    let reactionTime = (endTime - startTime) / 1000;
+
+    document.getElementById("time").textContent =
+        "Your reaction time: " + reactionTime + " seconds";
+
+    this.style.display = "none";
+};
+</script>
+
+</body>
+</html>
